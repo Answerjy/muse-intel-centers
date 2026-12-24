@@ -1,0 +1,70 @@
+# Copy this file to config.yaml and fill in your own profile.
+# Everything personal lives here; the specs stay generic.
+
+profile:
+  # Who you are, in one line. The agent uses this to judge relevance.
+  summary: "2027届计算机科学与技术本科，准备春招"
+  graduation_year: 2027
+  degree: "本科"            # 本科 / 硕士 / 博士 / 专科
+  major: "计算机科学与技术"
+  school_tier: "普通本科"   # 双一流 / 211 / 985 / 普通本科 / 其他
+  cities: []               # e.g. ["杭州", "上海"]; empty = anywhere
+
+schedule:
+  timezone: "Asia/Shanghai"
+  times: ["09:00", "21:00"]  # merged run: all enabled modules in one pass
+  silent_when_no_new: true   # no additions -> no notification
+
+modules:
+  ai_intel:
+    enabled: true
+    max_items_per_run: 5
+    # Topics you actually care about. Anything else is filtered out.
+    interests:
+      - "额度重置与福利"
+      - "重要模型与产品更新"
+      - "新客户端与重要功能"
+      - "热门新产品与值得安装的 Skills/MCP"
+    # Keyword safety net: search these one by one so filtering
+    # never drops a launch you care about.
+    watch_keywords: ["Antigravity", "Codex", "Claude Code", "Muse", "额度重置"]
+    exclude:
+      - "融资新闻"
+      - "无应用价值的论文"
+      - "营销稿与小版本更新"
+      - "未经证实的传闻"
+
+  job_intel:
+    enabled: true
+    max_items_per_run: 10
+    # Directions with weights. Add/remove freely: 前端、测试、数据、产品、运营……
+    directions:
+      - { name: "Java 后端开发", weight: 0.5 }
+      - { name: "AI 应用 / Agent 开发", weight: 0.3 }
+      - { name: "Java 客户端开发", weight: 0.2 }
+    job_types: ["校招", "实习"]        # 校招 / 实习 / 社招
+    exclude:
+      - "明确要求硕士/博士（与 profile.degree 不符时）"
+      - "要求多年工作经验"
+      - "方向完全无关"
+      - "已截止"
+    flag_closing_within_days: 7
+
+  interview_intel:
+    enabled: true
+    max_items_per_run: 10
+    # Direction mix, e.g. backend-heavy with some AI application.
+    directions:
+      - { name: "Java 后端", ratio: 0.8 }
+      - { name: "AI 应用 / Agent", ratio: 0.2 }
+    prefer_recent_days: 7     # expand to 30 if too few
+    weekly_report: true       # Sunday evening summary
+    generate_answers: false   # collect questions only, no per-question answers
+
+rules:
+  dedupe: true                # incremental only, never repeat an item
+  require_sources: true       # attach a reliable source link when possible
+  never_fabricate: true       # unknown fields stay "未知"
+  no_auto_apply: true         # never submit resumes or contact HR
+  no_paid_apis: true
+  no_subagents: true          # keep each run cheap and predictable
